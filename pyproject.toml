@@ -9,6 +9,7 @@ dependencies = [
     #
     # LIMITATION: for pipelines, dependencies are cached during development;
     # add dependencies to the 'environment' section of your pipeline.yml file instead
+    "requests>=2.34.2",
 ]
 
 [dependency-groups]
@@ -22,6 +23,7 @@ dev = [
 
 [project.scripts]
 main = "trips_lab.main:main"
+ingest = "trips_lab.ingest:main"
 
 [build-system]
 requires = ["hatchling"]
@@ -29,3 +31,4 @@ build-backend = "hatchling.build"
 
 [tool.ruff]
 line-length = 120
+

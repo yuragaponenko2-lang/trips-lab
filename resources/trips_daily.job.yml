@@ -3,26 +3,18 @@ resources:
     trips_daily:
       name: trips_daily
 
-      #email_notifications:
-      #  on_failure:
-      #    - your_email@example.com
-
       parameters:
         - name: catalog
           default: ${var.catalog}
-        - name: schema
-          default: ${var.schema}
 
       tasks:
-        - task_key: python_wheel_task
+        - task_key: ingest
           python_wheel_task:
             package_name: trips_lab
-            entry_point: main
+            entry_point: ingest
             parameters:
               - "--catalog"
               - "${var.catalog}"
-              - "--schema"
-              - "${var.schema}"
           environment_key: default
 
       environments:
@@ -30,7 +22,4 @@ resources:
           spec:
             environment_version: "5"
             dependencies:
-              # By default we just include the .whl file generated for the trips_lab package.
-              # See https://docs.databricks.com/dev-tools/bundles/library-dependencies.html
-              # for more information on how to add other libraries.
               - ../dist/*.whl
