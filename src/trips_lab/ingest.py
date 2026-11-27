@@ -16,11 +16,33 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 def ensure_landing(catalog: str) -> None:
-    """Create the bronze schema and the landing volume if they are missing."""
+    """Create schemas, the landing volume and the reject table.
+
+    Order matters: a schema must exist before objects are created inside it.
+    """
     from databricks.sdk.runtime import spark
 
-    spark.sql(f"CREATE SCHEMA IF NOT EXISTS {catalog}.raw")
+    for schema in ("raw", "silver", "gold", "ops"):
+        spark.sql(f"CREATE SCHEMA IF NOT EXISTS {catalog}.{schema}")
+
     spark.sql(f"CREATE VOLUME IF NOT EXISTS {catalog}.raw.landing")
+
+    spark.sql(
+        f"""
+        CREATE TABLE IF NOT EXISTS {catalog}.ops.rejected_rows (
+            source_table STRING,
+            failed_rules ARRAY<STRING>,
+            payload      VARIANT,
+            rejected_at  TIMESTAMP,
+            row_hash     STRING
+        )
+        """
+    )
+    existing = {f.name for f in spark.table(f"{catalog}.ops.rejected_rows").schema.fields}
+    if "row_hash" not in existing:
+        spark.sql(f"ALTER TABLE {catalog}.ops.rejected_rows ADD COLUMNS (row_hash STRING)")
+
+
 
 def download(url: str, dest: str) -> int:
     """Stream `url` into `dest` through a .tmp file; return the bytes written."""

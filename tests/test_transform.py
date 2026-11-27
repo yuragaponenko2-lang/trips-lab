@@ -1,5 +1,6 @@
 import pytest
-from trips_lab.transform import safe_float, classify_payment, is_valid_trip, revenue_bucket
+
+from trips_lab.transform import classify_payment, is_valid_trip, revenue_bucket, safe_float
 
 """Test safe_float function"""
 

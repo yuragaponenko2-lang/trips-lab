@@ -1,6 +1,7 @@
 import math
 from datetime import datetime
 
+
 def safe_float(value: str | float | None) -> float | None:
     """Convert a money/measure string to float, or None if it cannot be trusted.
 
@@ -42,7 +43,7 @@ _PAYMENT_METHODS = {
     6: "voided",
 }
 
-def classify_payment(value: str | int | float | None) -> str:
+def classify_payment(value: str | float | None) -> str:
     number = safe_float(value)
     if number is None or not number.is_integer():
         return "other"

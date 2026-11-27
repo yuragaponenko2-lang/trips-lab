@@ -3,10 +3,6 @@ resources:
     trips_daily:
       name: trips_daily
 
-      parameters:
-        - name: catalog
-          default: ${var.catalog}
-
       tasks:
         - task_key: ingest
           python_wheel_task:
@@ -17,9 +13,30 @@ resources:
               - "${var.catalog}"
           environment_key: default
 
+        - task_key: silver
+          depends_on:
+            - task_key: ingest
+          sql_task:
+            warehouse_id: 5c3a020100a31da2
+            file:
+              path: ../sql/silver.sql
+            parameters:
+              catalog: ${var.catalog}
+            
+        - task_key: rejected
+          depends_on:
+            - task_key: ingest
+          sql_task:
+            warehouse_id: 5c3a020100a31da2
+            file:
+              path: ../sql/rejected.sql
+            parameters:
+              catalog: ${var.catalog}
+
       environments:
         - environment_key: default
           spec:
             environment_version: "5"
             dependencies:
               - ../dist/*.whl
+

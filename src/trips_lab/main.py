@@ -1,5 +1,7 @@
 import argparse
+
 from databricks.sdk.runtime import spark
+
 from trips_lab import taxis
 
 
