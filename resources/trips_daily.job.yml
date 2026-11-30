@@ -33,6 +33,16 @@ resources:
             parameters:
               catalog: ${var.catalog}
 
+        - task_key: gold_daily_selling
+          depends_on:
+            - task_key: silver
+          sql_task:
+            warehouse_id: 5c3a020100a31da2
+            file:
+              path: ../sql/gold_daily_selling.sql
+            parameters:
+              catalog: ${var.catalog}
+
       environments:
         - environment_key: default
           spec:
