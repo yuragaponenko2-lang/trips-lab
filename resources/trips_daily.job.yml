@@ -33,13 +33,33 @@ resources:
             parameters:
               catalog: ${var.catalog}
 
-        - task_key: gold_daily_selling
+        - task_key: gold_daily_revenue
           depends_on:
             - task_key: silver
           sql_task:
             warehouse_id: 5c3a020100a31da2
             file:
-              path: ../sql/gold_daily_selling.sql
+              path: ../sql/gold_daily_revenue.sql
+            parameters:
+              catalog: ${var.catalog}
+
+
+        - task_key: quality_gold_daily_revenue
+          depends_on:
+            - task_key: gold_daily_revenue
+          sql_task:
+            warehouse_id: 5c3a020100a31da2
+            file:
+              path: ../sql/quality/quality_gold_daily_revenue.sql
+            parameters:
+              catalog: ${var.catalog}
+        
+        
+        - task_key: ops_retention_rejected
+          sql_task:
+            warehouse_id: 5c3a020100a31da2
+            file:
+              path: ../sql/ops_retention_rejected.sql
             parameters:
               catalog: ${var.catalog}
 
