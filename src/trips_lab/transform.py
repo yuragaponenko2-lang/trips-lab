@@ -78,7 +78,7 @@ def revenue_bucket(amount: float | None) -> str:
     if amount < 0:
         return "refund"
     if amount < 10:
-        return "<10"
+        return "<5"
     elif amount < 50:
         return "10-50"
     elif amount < 100:
