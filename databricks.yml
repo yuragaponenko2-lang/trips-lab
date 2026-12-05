@@ -21,6 +21,7 @@ targets:
     default: true
     workspace:
       host: https://dbc-3e8a0452-1351.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: trips_dev
 
@@ -28,7 +29,7 @@ targets:
     mode: production
     workspace:
       host: https://dbc-3e8a0452-1351.cloud.databricks.com
-      root_path: /Workspace/Users/nik865757@gmail.com/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: trips_prod
     permissions:
