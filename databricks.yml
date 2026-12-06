@@ -21,7 +21,7 @@ targets:
     default: true
     workspace:
       host: https://dbc-3e8a0452-1351.cloud.databricks.com
-      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+      root_path: /Workspace/Shared/.bundle/${workspace.current_user.userName}/${bundle.name}/${bundle.target}
     variables:
       catalog: trips_dev
 
