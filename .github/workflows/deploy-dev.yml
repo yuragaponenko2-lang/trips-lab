@@ -29,15 +29,6 @@ jobs:
       - name: Install Databricks CLI
         uses: databricks/setup-cli@main
 
-      - name: Diagnose credentials
-        run: |
-          echo "host_len=${#DATABRICKS_HOST}"
-          echo "client_id_len=${#DATABRICKS_CLIENT_ID}"
-          echo "secret_len=${#DATABRICKS_CLIENT_SECRET}"
-          echo "client_id_shape=$(printf '%s' "$DATABRICKS_CLIENT_ID" | tr -c '[:alnum:]-' '.')"
-          databricks auth describe || true
-          databricks current-user me || true
-
       - name: Validate bundle
         run: databricks bundle validate -t dev
 
