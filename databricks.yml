@@ -41,4 +41,6 @@ targets:
     permissions:
       - user_name: nik865757@gmail.com
         level: CAN_MANAGE
+      - service_principal_name: 343f03cc-2554-45be-87bb-1f665045d3ce
+        level: CAN_MANAGE
 
