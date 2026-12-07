@@ -7,6 +7,11 @@ resources:
         timezone_id: "America/New_York"
         pause_status: ${var.pause_status}
 
+      email_notifications:
+        on_failure:
+          - nik865757@gmail.com
+        no_alert_for_skipped_runs: true
+
       tasks:
         - task_key: ingest
           python_wheel_task:
