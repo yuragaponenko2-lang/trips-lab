@@ -14,6 +14,9 @@ artifacts:
 variables:
   catalog:
     description: The catalog to use
+  pause_status:
+    description: Whether the job schedule is paused
+    default: PAUSED
 
 targets:
   dev:
@@ -32,6 +35,7 @@ targets:
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
     variables:
       catalog: trips_prod
+      pause_status: UNPAUSED
     permissions:
       - user_name: nik865757@gmail.com
         level: CAN_MANAGE
