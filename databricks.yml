@@ -30,6 +30,8 @@ targets:
 
   prod:
     mode: production
+    run_as:
+      service_principal_name: 343f03cc-2554-45be-87bb-1f665045d3ce
     workspace:
       host: https://dbc-3e8a0452-1351.cloud.databricks.com
       root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
@@ -39,3 +41,4 @@ targets:
     permissions:
       - user_name: nik865757@gmail.com
         level: CAN_MANAGE
+
