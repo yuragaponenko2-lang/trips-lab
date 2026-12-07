@@ -2,6 +2,10 @@ resources:
   jobs:
     trips_daily:
       name: trips_daily
+      schedule:
+        quartz_cron_expression: "0 0 5 * * ?"
+        timezone_id: "America/New_York"
+        pause_status: ${var.pause_status}
 
       tasks:
         - task_key: ingest
