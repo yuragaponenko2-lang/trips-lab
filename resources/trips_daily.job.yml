@@ -60,6 +60,8 @@ resources:
         
         
         - task_key: ops_retention_rejected
+          depends_on:
+            - task_key: ingest
           sql_task:
             warehouse_id: 5c3a020100a31da2
             file:
