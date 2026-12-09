@@ -1,7 +1,7 @@
 -- Gold: the business answer. One row per day, January 2023 only.
 -- Scope is deliberate: silver holds all valid trips, gold answers "January revenue".
 
-CREATE OR REPLACE TABLE IDENTIFIER({{catalog}} || '.gold.daily_revenue') AS
+CREATE OR REPLACE TABLE IDENTIFIER({{catalog}} || '.gold.daily_revenue_next') AS
 SELECT
     date_trunc('day', tpep_pickup_datetime)                       AS trip_date,
     count(*)                                                      AS trips,

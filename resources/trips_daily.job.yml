@@ -62,6 +62,16 @@ resources:
               path: ../sql/quality/quality_gold_daily_revenue.sql
             parameters:
               catalog: ${var.catalog}
+
+        - task_key: publish_gold_daily_revenue
+          depends_on:
+            - task_key: quality_gold_daily_revenue     # ← runs only if the check passed
+          sql_task:
+            warehouse_id: 5c3a020100a31da2
+            file:
+              path: ../sql/publish_gold_daily_revenue.sql
+            parameters:
+              catalog: ${var.catalog}     
         
         
         - task_key: ops_retention_rejected
