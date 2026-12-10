@@ -22,7 +22,6 @@ dev = [
 ]
 
 [project.scripts]
-main = "trips_lab.main:main"
 ingest = "trips_lab.ingest:main"
 
 [build-system]
