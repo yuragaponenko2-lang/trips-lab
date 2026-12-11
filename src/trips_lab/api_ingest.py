@@ -4,7 +4,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import requests
 
@@ -59,8 +59,7 @@ def write_json_lines(records: list[dict], dest: str) -> int:
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     tmp = dest + ".tmp"
     with open(tmp, "w", encoding="utf-8") as handle:
-        for record in records:
-            handle.write(json.dumps(record) + "\n")
+        handle.writelines(json.dumps(record) + "\n" for record in records)
     os.replace(tmp, dest)
     return os.path.getsize(dest)
 
@@ -81,7 +80,7 @@ def main() -> None:
         return
 
     newest = max(record["created_date"] for record in records)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     dest = f"/Volumes/{args.catalog}/raw/landing/api311/loaded_at={stamp}/records.json"
 
     size = write_json_lines(records, dest)
