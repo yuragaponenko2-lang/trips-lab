@@ -42,6 +42,16 @@ def ensure_landing(catalog: str) -> None:
     if "row_hash" not in existing:
         spark.sql(f"ALTER TABLE {catalog}.ops.rejected_rows ADD COLUMNS (row_hash STRING)")
 
+    spark.sql(
+        f"""
+        CREATE TABLE IF NOT EXISTS {catalog}.ops.ingest_watermark (
+            source            STRING,
+            last_loaded_value STRING,
+            updated_at        TIMESTAMP
+        )
+        """
+    )
+    
 
 
 def download(url: str, dest: str) -> int:
