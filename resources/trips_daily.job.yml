@@ -83,6 +83,31 @@ resources:
               path: ../sql/ops_retention_rejected.sql
             parameters:
               catalog: ${var.catalog}
+        
+
+
+        - task_key: api_ingest
+          depends_on:
+            - task_key: ingest
+          python_wheel_task:
+            package_name: trips_lab
+            entry_point: api_ingest
+            parameters:
+              - "--catalog"
+              - "${var.catalog}"
+          environment_key: default
+
+        - task_key: silver_api_requests
+          depends_on:
+            - task_key: api_ingest
+          sql_task:
+            warehouse_id: 5c3a020100a31da2
+            file:
+              path: ../sql/silver_api_requests.sql
+            parameters:
+              catalog: ${var.catalog}
+
+
 
       environments:
         - environment_key: default
