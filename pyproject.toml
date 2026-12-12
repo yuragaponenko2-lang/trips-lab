@@ -23,6 +23,7 @@ dev = [
 
 [project.scripts]
 ingest = "trips_lab.ingest:main"
+api_ingest = "trips_lab.api_ingest:main"
 
 [build-system]
 requires = ["hatchling"]
