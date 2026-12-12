@@ -9,7 +9,7 @@ from datetime import UTC, datetime
 import requests
 
 SOURCE = "nyc311"
-API_URL = "https://data.cityofnewyork.us/resource/erm2-nwe9.json"
+API_URL = "https://data.cityofnewyork.us/resource/erm2-nwe99.json"
 PAGE_SIZE = 5000
 
 
