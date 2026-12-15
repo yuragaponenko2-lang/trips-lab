@@ -12,4 +12,5 @@ SELECT
 FROM IDENTIFIER({{catalog}} || '.silver.trips')
 WHERE tpep_pickup_datetime >= '2023-01-01'
   AND tpep_pickup_datetime <  '2023-02-01'
+  AND payment_method = 'credit_card'
 GROUP BY 1;
