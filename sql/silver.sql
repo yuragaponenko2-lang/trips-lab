@@ -18,9 +18,9 @@ SELECT DISTINCT
       WHEN 6 THEN 'voided'
       ELSE 'other'
     END AS payment_method,
-    fare_amount,
-    tip_amount,
-    total_amount,
+    CAST(fare_amount  AS DECIMAL(18,2)) AS fare_amount,
+    CAST(tip_amount   AS DECIMAL(18,2)) AS tip_amount,
+    CAST(total_amount AS DECIMAL(18,2)) AS total_amount,
     PULocationID,
     DOLocationID
 FROM read_files(
