@@ -108,6 +108,16 @@ resources:
               catalog: ${var.catalog}
 
 
+        - task_key: quality_service_requests
+          depends_on:
+            - task_key: silver_api_requests
+          sql_task:
+            warehouse_id: 5c3a020100a31da2
+            file:
+              path: ../sql/quality/quality_service_requests.sql
+            parameters:
+              catalog: ${var.catalog}
+
 
       environments:
         - environment_key: default
