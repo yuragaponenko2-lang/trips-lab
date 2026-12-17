@@ -106,8 +106,8 @@ resources:
               path: ../sql/silver_api_requests.sql
             parameters:
               catalog: ${var.catalog}
-
-
+ 
+ 
         - task_key: quality_service_requests
           depends_on:
             - task_key: silver_api_requests

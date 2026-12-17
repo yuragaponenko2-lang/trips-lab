@@ -8,7 +8,7 @@ SELECT
     CAST(sum(total_amount) AS DECIMAL(18,2))                      AS total_revenue,
     CAST(avg(total_amount) AS DECIMAL(18,2))                      AS avg_trip_amount,
     CAST(avg(trip_distance) AS DECIMAL(18,2))                     AS avg_distance,
-    round(sum(IF(payment_method = 'credit_card', 1, 0)) / count(*), 4) AS share_card
+    CAST(round(sum(IF(payment_method = 'credit_card', 1, 0)) / count(*), 4) AS DECIMAL(18,2)) AS share_card
 FROM IDENTIFIER({{catalog}} || '.silver.trips')
 WHERE tpep_pickup_datetime >= '2023-01-01'
   AND tpep_pickup_datetime <  '2023-02-01'
