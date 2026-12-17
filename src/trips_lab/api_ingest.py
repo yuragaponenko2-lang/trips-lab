@@ -4,7 +4,6 @@ import argparse
 import json
 import os
 import sys
-from datetime import UTC, datetime
 
 import requests
 
@@ -81,8 +80,9 @@ def main() -> None:
         return
 
     newest = max(record["created_date"] for record in records)
-    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    dest = f"/Volumes/{args.catalog}/raw/landing/api311/loaded_at={stamp}/records.json"
+    window = since.replace(":", "").replace(".", "").replace("-", "") if since else "initial"
+    dest = f"/Volumes/{args.catalog}/raw/landing/api311/since={window}/records.json"
+
 
     size = write_json_lines(records, dest)
     print(f"path={dest} bytes={size}")
