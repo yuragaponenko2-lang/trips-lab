@@ -21,7 +21,6 @@ variables:
 targets:
   dev:
     mode: development
-    default: true
     workspace:
       host: https://dbc-3e8a0452-1351.cloud.databricks.com
       root_path: /Workspace/Shared/.bundle/${workspace.current_user.userName}/${bundle.name}/${bundle.target}
